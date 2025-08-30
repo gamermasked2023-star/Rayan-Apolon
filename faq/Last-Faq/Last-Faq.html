@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مدیریت آپولون</title>
+  <link rel="icon" href="../img/tITLE.png">
+  <meta name="description" content="صفحه مدیریت آپولون با طراحی شیشه‌ای، مینیمال و سازگار با موبایل." />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      /* 🎨 حالت روز (لایت) */
+      --bg: #f6f8fb;
+      --panel: rgba(255, 255, 255, .65);
+      --border: rgba(15, 23, 42, .08);
+      --text: #0b1220;
+      --muted: #475569;
+      --brand: #6ee7ff;       /* cyan */
+      --brand-2: #a78bfa;     /* violet */
+      --accent: #22d3ee;      /* cyan-400 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius-xl: 22px;
+      --radius-2xl: 28px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* 🌙 حالت شب (دارک) */
+        --bg: #0b0f19;          /* base background */
+      --panel: rgba(255,255,255,.08); /* glass */
+      --border: rgba(255,255,255,.15);
+      --text: #e7ecf2;
+      --muted: #b8c0cc;
+      --brand: #6ee7ff;       /* cyan */
+      --brand-2: #a78bfa;     /* violet */
+      --accent: #22d3ee;      /* cyan-400 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius-xl: 22px;
+      --radius-2xl: 28px;
+      }
+    }
+    @font-face {
+      font-family: "dana";
+      src:local("dana"), url("../font/dana\ bold.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "dana light";
+      src:local("dana light"), url("../font/dana\ light.ttf") format("truetype");
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-rounded, "Vazirmatn", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 10% -10%, rgba(103, 232, 249,.18), transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, rgba(167,139,250,.18), transparent 55%),
+        radial-gradient(600px 400px at 80% 120%, rgba(56,189,248,.16), transparent 60%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .container { min-height: 100dvh; display: grid; place-items: center; padding: 28px 20px 40px; }
+    .shell { width: min(980px, 100%); display: grid; gap: 28px; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      backdrop-filter: blur(10px) saturate(120%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-2xl);
+      padding: clamp(16px, 3.4vw, 28px);
+      position: relative; overflow: hidden; isolation: isolate;
+    }
+    .header::before, .header::after {
+      content: ""; position: absolute; inset: -40% auto auto -40%; width: 420px; height: 420px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(110,231,255,.35), transparent 60%);
+      filter: blur(18px); z-index: -1; animation: float 12s ease-in-out infinite; transform: translate3d(0,0,0);
+    }
+    .header::after { inset: auto -40% -40% auto; background: radial-gradient(circle at 60% 60%, rgba(167,139,250,.35), transparent 60%); animation-duration: 15s; }
+    @keyframes float { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(12px) } }
+
+    .title { font-size: clamp(22px, 3.2vw, 34px); font-weight: 800; letter-spacing: -0.015em; }
+    .subtitle { color: var(--muted); margin-top: 6px; line-height: 1.7; }
+
+    /* Cards */
+    .cards { display: grid; gap: 20px; }
+    .card {
+      position: relative; overflow: hidden; border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      backdrop-filter: blur(8px) saturate(120%);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0,0,0,.35); border-color: rgba(255,255,255,.25); }
+    .card-inner { display: grid; gap: 14px; padding: 20px; }
+    .card h3 { margin: 0; font-size: 20px; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .cta-link { display: inline-block; margin-top: 12px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); }
+
+    /* Footer */
+    .footer { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 8px 6px; color: var(--muted); }
+    .foot-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .foot-links a { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); font-size: 13px; }
+
+    @media (max-width: 760px) { .card h3 { font-size: 18px; } .card p { font-size: 15px; } }
+    body{
+      font-family: "dana light";
+    }
+    .title{
+      font-family: "dana";
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="shell" aria-label="مدیریت آپولون">
+
+      <header class="header">
+        <h1 class="title">پشتیبان درسی</h1>
+        <p class="subtitle">قابل توجه هنرجویان تمام دوره های آپولون
+          تمام سوالات تخصصی شما(در استفاده از فتوشاپ یا پریمیر) توسط تیم آپولون‌یارها از طریق بخش «گفتگو» در اپلیکیشن ویدم،  پاسخ داده خواهد شد.
+          <br>
+           هنرجویان جدید، برای تعامل با هم‌دوره‌ای‌ها، شرکت در چالش‌ها و دریافت آموزش‌های تکمیلی، میتوانید در گروه‌های دوره‌تان عضو شوید. فعالیت گروه ها تا پایان زمان برگزاری برقرار است.
+          <br>
+           لینک عضویت در گروه دوره، یک روز قبل از لایو شروع دوره به شماره‌ای که با آن ثبت‌نام کرده‌اید ارسال خواهد شد.</p>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+          <div class="card-inner">
+            <h3 class="title">معرفی آپولون یار ها</h3>
+            <p>در دوره های سال ۱۴۰۴ فتوشاپ یا پریمیر، هر هنرجوی جدید هنگام ورود به دوره یک مربی مخصوص به خود دارد که تا پایان دوره همراه او میماند. لقب این راهبران، آپولون‌یار است. (به معنای یاران خدای هنر)
+              <br>
+              مهم‌ترین فردی که در طول دوره با او در ارتباط هستید، آپولون‌یار دوره است.
+              (همان شخصی که تا پیش از شروع دوره با شما ارتباط میگیرد)
+              <br>
+              آپولون‌یار مانند یک کوچ (راهبر) شما را در مسیر دوره راهنمایی می‌کند تا بتوانید بیشترین استفاده را از دوره ببرید.
+              برای هرگونه سوال و هماهنگی، درخواست زمان بیشتر برای تکالیف، پرسش درباره قوانین دوره یا ثبت درخواست‌ها و پیشنهادات، می‌توانید به آپولون‌یار خود پیام دهید.
+              <br>
+              در صورتی که هنرجوی جدید دوره هستید و هنوز آپولون‌یار خود را نمی‌شناسید کافیست به مسئول ثبت نام خود پیام دهید تا شما را راهنمایی کند.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <h3 class="title">هنرجویان سال گذشته</h3>
+            <p>از طریق بخش گفتگوی نرم‌افزار دوره به آپولون یار ها دسترسی دارید. و نیاز به عضویت درگروه جدید یا ارسال مجدد تکالیف نیست.
+              همچنین سوالاتتون درمورد دسترسی به دوره رو میتونید از آیدی @apolon_manager در ایتا یا تلگرام بپرسید.(فقط هنرجویان سال ۱۴۰۳ به قبل)</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <h3 class="title">ارتباط با مدیریت</h3>
+            <p>برای تماس مستقیم یا ارسال پیام از گزینه‌های زیر استفاده کنید. در صورت عدم پاسخگویی، از طریق تلگرام یا ایتا پیام دهید.</p>
+            <a href="tel:+989927074606" class="cta-link">📞 تماس تلفنی</a>
+            <a href="https://t.me/+hXyHgosPLu8wODdk" class="cta-link"> تلگرام</a>
+            <a href="https://share.google/LaM0ReCjusiTOH7a2" class="cta-link"> ایتا</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>© 2025 آپولون</div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

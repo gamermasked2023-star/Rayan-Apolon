@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ورکشاپ فتوشاپ با رایان</title>
+  <link rel="icon" href="../img/tITLE.png">
+
+  <style>
+    
+    :root {
+      /* 🎨 حالت روز (لایت) */
+      --bg: #f6f8fb;
+      --panel: rgba(255, 255, 255, .65);
+      --border: rgba(15, 23, 42, .08);
+      --text: #0b1220;
+      --muted: #475569;
+      --brand: #6ee7ff;       /* cyan */
+      --brand-2: #a78bfa;     /* violet */
+      --accent: #22d3ee;      /* cyan-400 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius-xl: 22px;
+      --radius-2xl: 28px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* 🌙 حالت شب (دارک) */
+        --bg: #0b0f19;          /* base background */
+      --panel: rgba(255,255,255,.08); /* glass */
+      --border: rgba(255,255,255,.15);
+      --text: #e7ecf2;
+      --muted: #b8c0cc;
+      --brand: #6ee7ff;       /* cyan */
+      --brand-2: #a78bfa;     /* violet */
+      --accent: #22d3ee;      /* cyan-400 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius-xl: 22px;
+      --radius-2xl: 28px;
+      }
+    }
+    @font-face {
+      font-family: "dana";
+      src:local("dana"), url("../font/dana\ bold.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "dana light";
+      src:local("dana light"), url("../font/dana\ light.ttf") format("truetype");
+    }
+    body {
+      margin: 0;
+      font-family: "Dana", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .container {
+      padding: 28px 20px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg,var(--brand),var(--brand-2));
+      -webkit-backgroundclip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    h2 {
+      font-size: 22px;
+      margin: 40px 0 20px;
+      color: var(--brand);
+    }
+
+    /* توضیحات ورکشاپ */
+    .intro {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      line-height: 1.9;
+      margin-bottom: 25px;
+    }
+
+    /* دکمه ورود به لایو */
+    .cta {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      margin: 20px auto 40px;
+      padding: 14px 20px;
+      width: 100%;
+      max-width: 320px;
+      background: linear-gradient(135deg,var(--brand),var(--brand-2));
+      color: #fff;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+    .cta:hover {
+      transform: translateY(-4px);
+    }
+
+    /* FAQ Accordion */
+    .accordion {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .accordion summary {
+      cursor: pointer;
+      padding: 16px 20px;
+      font-weight: bold;
+      font-size: 18px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .accordion summary::after {
+      content: "⌄";
+      font-size: 18px;
+      transition: transform 0.3s ease;
+    }
+    .accordion[open] summary::after {
+      transform: rotate(180deg);
+    }
+    .accordion p {
+      padding: 0 20px 16px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* Live sessions list */
+    .sessions {
+      margin-top: 30px;
+    }
+    .session {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      margin-bottom: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+    .session:hover {
+      transform: translateY(-4px);
+    }
+    .session h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--brand-2);
+    }
+    .session p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 2px 0;
+    }
+    body{
+      font-family: "dana light";
+    }
+    .accordion {
+      font-family: "dana";
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ورکشاپ آنلاین فتوشاپ — با رایان</h1>
+
+    <!-- توضیحات -->
+    <div class="intro">
+		سلام! خوب هستین؟! با اجازتون ابتدا قوانین و نکات مهم حضور در ورکشاپ های آنلاین و لایوها را یادآور میشویم.
+		<br>
+		لایوهای آکادمی با حضور ارزشمند استاد رایان، (که چکیده‌ای از سالها تجربه تخصصی خود را در اختیار شما قرار می‌دهند) برگزار می‌شود. حضور شما در این جلسات نشان دهنده‌ی تعهد به یادگیری و پیشرفت هنریتان است. لطفاً زمان‌بندی لایو را جدی بگیرید و از ابتدا تا انتها بدون وقفه در جلسه حضور داشته باشید؛ ترک جلسه به دلایل دیگر، بی‌احترامی به این فرصت ارزشمند محسوب می‌شود.
+		<br>
+		از شما انتظار می‌رود که دوربین خود را در طول جلسه روشن نگه دارید تا فضای حرفه‌ای و تعامل سازنده‌ای ایجاد شود. همچنین، حضور متمرکز و فعال شما نه تنها به کیفیت یادگیری خودتان، بلکه به بهبود تجربه دیگر هنرجویان نیز کمک می‌کند. با رعایت این موارد، می‌توانید از این فرصت استثنایی بهترین بهره را ببرید.
+		<br>
+		برای حفظ تمرکز و تقویت یادگیری، ممکن است در طول جلسه از شما بطور تصادفی سوالاتی بپرسیم یا بخواهیم مواردی که مطرح شده را بازگو کنید. این کار به ایجاد تعامل بهتر و درگیر شدن شما در فرآیند آموزشی کمک می‌کند. پیشاپیش از همکاری شما در این زمینه سپاسگزاریم.
+    </div>
+
+    <!-- CTA -->
+    <a href="https://meet.google.com/kjm-ezyz-orj" target="_blank" class="cta">ورود به لایو</a>
+
+    <!-- FAQ -->
+    <h2>سوالات متداول</h2>
+    <details class="accordion">
+      <summary>آیا شرکت در لایو اجباریه؟</summary>
+      <p>شرکت در لایو الزامی نیست، اما این جلسات فرصتی ارزشمند برای یادگیری مستقیم از استاد رایان و ارتقای مهارت‌های شما هستند. حضور در لایو به شما این امکان را می‌دهد که از تجربیات بیش از ۱۴ سال کار تخصصی استاد بهره‌مند شوید و سوالات خود را در حین جلسه مطرح کنید. اگرچه می‌توانید از طریق ضبط‌ها و چکیده‌های لایوها نیز استفاده کنید، اما هیچ چیز جای تجربه زنده و تعامل مستقیم را نمی‌گیرد. بنابراین، اگر امکانش را دارید، توصیه می‌کنیم حتماً در لایوها شرکت کنید.</p>
+    </details>
+    <details class="accordion">
+      <summary>آیا لایوها ضبط می‌شوند؟</summary>
+      <p>در صورتی که مشکلی برای ضبط لایو پیش نیاید، تمامی لایوهای آموزشی ضبط و ویرایش خواهند شد و نکات خلاصه و چکیده آن‌ها در داخل دوره‌های آکادمی قرار خواهد گرفت. با این حال، برخی از لایوها، مانند جلسات پرسش و پاسخ، ممکن است در دوره‌ها آپلود نشوند، زیرا این جلسات به‌طور خاص بر تعامل زنده و پاسخ‌گویی به سوالات شما متمرکز هستند. همچنین، لازم به ذکر است که این چکیده‌ها و ضبط‌ها هرگز جایگزین تجربه و تأثیر حضور زنده در لایو نخواهند شد، چرا که تعامل مستقیم و فرصت‌های پرسش و پاسخ در لحظه برای یادگیری شما بسیار ارزشمندتر از هر ضبطی هستند.</p>
+    </details>
+    <details class="accordion">
+      <summary>وصل کردن تصویر الزامیه؟ اگر وصل نکنم مشکلی پیش میا؟</summary>
+      <p>بجز محرومیت ما از دیدار روی زیبای شما، خیر.
+		اگر به هر دلیلی امکان اتصال تصویر رو نداشتید، پیشنهاد میکنم تلاش کنید با نهایت تمرکز حداقل در جلسه حضور داشته باشید و این فرصت را از دست ندهید.</p>
+    </details>
+    <details class="accordion">
+      <summary>اگر با کلیک روی گزینه قرمز رنگ نتونستم به جلسه وصل بشم چکار کنم؟</summary>
+      <p>ابتدا توصیه می‌کنیم راهنمای لایو را به‌دقت مطالعه کنید تا مطمئن شوید تمامی مراحل را به درستی انجام داده‌اید. اگر همچنان با مشکل مواجه شدید، می‌توانید هر چالشی که پیش آمده را از طریق آیدی آپولون منیجر(apolon_manager) با ما در میان بگذارید تا با یکدیگر راه‌حل مناسبی برای اتصال به جلسه پیدا کنیم. همراهی با شما تا مرحله دسترسی آسان به لایو وظیفه ماست.</p>
+    </details>
+    <details class="accordion">
+      <summary>اطلاع رسانی لایو ها کجا و چگونه انجام میشه؟</summary>
+      <p>تاریخ برگزاری لایو‌های آتی در پایین همین صفحه ثبت شده است، تا بتوانید آن‌ها را در برنامه‌ریزی‌های خود لحاظ کنید. علاوه بر این، معمولاً اطلاعیه‌های مربوط به برگزاری لایو‌ها در کانال اطلاع‌رسانی آپولون منتشر می‌شود تا از تغییرات و زمان‌بندی‌های جدید مطلع شوید.</p>
+    </details>
+
+    <!-- Sessions -->
+    <h2>تاریخ برگزاری لایوها</h2>
+    <div class="sessions">
+      <div class="session">
+        <h3>جلسه 1 — لایو آغازین ترم 32 (20 فروردین ۱۴۰۴)</h3>
+        <p>مدرس: رایان</p>
+        <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+      </div>
+      <div class="session">
+        <h3>جلسه 2 — ورکشاپ شماره 52 (24 فروردین ۱۴۰۴)</h3>
+        <p>مدرس: رایان</p>
+        <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+      </div>
+      <div class="session">
+        <h3>جلسه 3 — لایو پایانی ترم 29 (27 فروردین ۱۴۰۴)</h3>
+        <p>مدرس: رایان</p>
+        <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+      </div>
+      <div class="session">
+        <h3>جلسه 4 — ورکشاپ شماره 53 (7 اردیبهشت ۱۴۰۴)</h3>
+        <p>مدرس: رایان</p>
+        <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+      </div>
+      <div class="session">
+        <h3>جلسه 5 — لایو آغازین ترم 33 (17 اردیبهشت ۱۴۰۴)</h3>
+        <p>مدرس: رایان</p>
+        <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+      </div>
+      <div class="session">
+        <h3>جلسه 6 — ورکشاپ شماره 34 (21 اردیبهشت ۱۴۰۴)</h3>
+        <p>مدرس: رایان</p>
+        <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+      </div>
+      <div class="session">
+        <h3>جلسه 7 — لایو پایانی ترم 30 (29 اردیبهشت ۱۴۰۴)</h3>
+        <p>مدرس: رایان</p>
+        <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+      </div>
+        <div class="session">
+          <h3>جلسه 8 — ورکشاپ شماره 55 (4 خرداد ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 9 — لایو آغازین ترم 34 (7 خرداد ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 10 — لایو پایانی ترم 31 (13 خرداد ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 11 — ورکشاپ شماره 56 (18 خرداد ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 12 — لایو آغازین ترم 35 (28 خرداد ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 13 — ورکشاپ شماره 57 (1 خرداد ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 14 — لایو پایانی ترم 32 (4 تیر ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 15 — لایو آغازین ترم 36 (11 تیر ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 16 — ورکشاپ شماره 58 (17 تیر ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 17 — لایو آغازین ترم 37 (25 تیر ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 18 — ورکشاپ شماره 59 (29 تیر ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 19 — لایو پایانی ترم 33 (1 مرداد ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+          <div class="session">
+            <h3>جلسه 20 — لایو آغازین ترم 38 (8 مرداد ۱۴۰۴)</h3>
+            <p>مدرس: رایان</p>
+            <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+          </div>
+          <div class="session">
+            <h3>جلسه 21 — ورکشاپ شماره 60 (12 مرداد ۱۴۰۴)</h3>
+            <p>مدرس: رایان</p>
+            <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+          </div>
+          <div class="session">
+            <h3>جلسه 22 — لایو پایانی ترم 34 (15 مرداد ۱۴۰۴)</h3>
+            <p>مدرس: رایان</p>
+            <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 23 — لایو آغازین ترم 39 (22 مرداد ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 24 — ورکشاپ شماره 61 (25 مرداد ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+        </div>
+        <div class="session">
+          <h3>جلسه 25 — لایو آغازین ترم 40 (5 شهریور ۱۴۰۴)</h3>
+          <p>مدرس: رایان</p>
+          <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+      </div>
+      <div class="session">
+        <h3>جلسه 26 — ورکشاپ شماره 62 (9 شهریور ۱۴۰۴)</h3>
+        <p>مدرس: رایان</p>
+        <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+      </div>
+      <div class="session">
+        <h3>جلسه 27 — لایو پایانی ترم 35 (12 شهریور ۱۴۰۴)</h3>
+        <p>مدرس: رایان</p>
+        <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+      </div>
+      <div class="session">
+        <h3>جلسه 28 — لایو آغازین ترم 40 (19 شهریور ۱۴۰۴)</h3>
+        <p>مدرس: رایان</p>
+        <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+    </div>
+    <div class="session">
+        <h3>جلسه 27 — لورکشاپ شماره 63 (23 شهریور ۱۴۰۴)</h3>
+        <p>مدرس: رایان</p>
+        <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+      </div>
+      <div class="session">
+        <h3>جلسه 28 — لایو آغازین ترم 36 (29 شهریور ۱۴۰۴)</h3>
+        <p>مدرس: رایان</p>
+        <p>زمان شروع: ساعت ۱۸:۰۰ — مدت: 2 ساعت</p>
+    </div>
+    <footer class="footer">
+      <p>&copy; 2025 آپولون</p>
+    </footer>
+  </div>
+</body>
+</html>
